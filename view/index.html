@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MySpotify 🎵</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/musicas.js" defer></script>
+</head>
+
+<body>
+    <div id="conteudoPrincipal">
+        <header>
+            <h1>MySpotify</h1>
+            <div class="user-info">
+                <span id="nomeUsuario"></span>
+                <button id="btnLogout">Logout</button>
+            </div>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" id="campoBusca" placeholder="Buscar música...">
+            <button id="btnBuscar">Buscar</button>
+            <button id="btnLimpar">Limpar</button>
+        </div>
+
+        <div class="criar-musica-container">
+            <button id="btnCriar">+ Criar</button>
+        </div>
+
+        <div id="listaMusicas"></div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="modalEditar" class="hidden">
+        <div class="modal-content">
+            <h2>Editar música ✏️</h2>
+            <label for="novoTitulo">Título</label>
+            <input type="text" id="novoTitulo" required>
+
+            <label for="novoArtista">Artista</label>
+            <input type="text" id="novoArtista" required>
+
+            <label for="novaImagem">Nova Capa (opcional)</label>
+            <input type="file" id="novaImagem" accept="image/*">
+
+            <label for="novaMusica">Nova Música (opcional)</label>
+            <input type="file" id="novaMusica" accept="audio/mp3">
+
+            <div class="botoes-form">
+                <button id="btnSalvarEdicao" class="btn-salvar">Salvar</button>
+                <button id="btnCancelarEdicao" class="btn-cancelar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Criação -->
+    <div id="modalCriar" class="hidden">
+        <div class="modal-content">
+            <h2>Cadastrar nova música 🎵</h2>
+            <form id="formMusica">
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" required>
+
+                <label for="artista">Artista</label>
+                <input type="text" id="artista" required>
+
+                <label for="imagem">Capa</label>
+                <input type="file" id="imagem" accept="image/*" required>
+
+                <label for="musica">Arquivo MP3</label>
+                <input type="file" id="musica" accept="audio/mp3" required>
+
+                <div class="botoes-form">
+                    <button type="submit">Cadastrar</button>
+                    <button type="button" id="btnCancelarCriar">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Player global -->
+    <div id="playerGlobal">
+        <img id="playerCapa" src="./images/capa-default.png" alt="Capa da música">
+        <div class="player-info">
+            <h4 id="playerTitulo">Nenhuma música tocando</h4>
+            <p id="playerArtista">—</p>
+        </div>
+        <audio id="playerAudio" controls></audio>
+    </div>
+
+    <script src="./js/musicas.js" defer></script>
+    <script src="./js/player.js" defer></script>
+</body>
+
+
+</html>
