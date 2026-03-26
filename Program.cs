@@ -25,9 +25,9 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "🎵 API MySpotify",
+        Title = " API MySpotify",
         Version = "v1",
-        Description = "API de músicas com upload, login e DTOs (Sara Kerber Edition 💜)"
+        Description = "API de músicas com upload, login e DTOs "
     });
 });
 
@@ -38,8 +38,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "🎵 API MySpotify v1");
-        c.RoutePrefix = string.Empty; // 👉 Abre o Swagger direto na raiz (http://localhost:5290)
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", " API MySpotify v1");
+        c.RoutePrefix = string.Empty; // 
     });
 }
 
